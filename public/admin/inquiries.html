@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inquiries — Property Kare Admin</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="admin-shell">
+  <div class="admin-topbar">
+    <div class="brand">PROPERTY <span>KARE</span> · ADMIN</div>
+    <nav class="admin-nav">
+      <a href="listings.html">Listings</a>
+      <a href="inquiries.html" class="active">Inquiries</a>
+    </nav>
+    <button class="admin-logout" onclick="logout()">Log Out</button>
+  </div>
+
+  <div class="admin-main">
+    <div class="admin-header-row">
+      <h1>Inquiries</h1>
+      <span class="count" id="inquiryCount"></span>
+    </div>
+
+    <div class="filter-bar">
+      <select id="filterStatus">
+        <option value="">All Statuses</option>
+        <option value="New">New</option>
+        <option value="Contacted">Contacted</option>
+        <option value="Closed">Closed</option>
+      </select>
+    </div>
+
+    <div id="tableWrap">
+      <p class="empty-state">Loading inquiries...</p>
+    </div>
+  </div>
+</div>
+
+<script src="auth-helper.js"></script>
+<script src="inquiries.js"></script>
+
+</body>
+</html>

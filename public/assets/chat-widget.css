@@ -1,0 +1,200 @@
+/* ===========================================================
+   PROPERTY KARE — Live Chat Widget
+   Uses the same design tokens defined in style.css
+   =========================================================== */
+
+#pk-chat-bubble{
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--brick);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(43,38,34,0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9000;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+#pk-chat-bubble:hover{ background: var(--brick-dark); transform: scale(1.05); }
+#pk-chat-bubble svg{ width: 26px; height: 26px; }
+
+#pk-chat-bubble .pk-chat-dot{
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--brass);
+  border: 2px solid var(--cream);
+  display: none;
+}
+#pk-chat-bubble.has-greeting .pk-chat-dot{ display: block; }
+
+#pk-chat-window{
+  position: fixed;
+  bottom: 96px;
+  right: 24px;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  height: 520px;
+  max-height: calc(100vh - 140px);
+  background: var(--cream);
+  border: 1px solid var(--line);
+  box-shadow: 0 16px 40px rgba(43,38,34,0.22);
+  display: none;
+  flex-direction: column;
+  z-index: 9000;
+  font-family: var(--body);
+}
+#pk-chat-window.open{ display: flex; }
+
+#pk-chat-header{
+  background: var(--ink);
+  color: #fff;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#pk-chat-header .pk-chat-title{
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+#pk-chat-header .pk-chat-sub{
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--brass);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+#pk-chat-close{
+  background: none;
+  border: none;
+  color: #C8C0B3;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+#pk-chat-close:hover{ color: #fff; }
+
+#pk-chat-messages{
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pk-msg{
+  max-width: 84%;
+  padding: 10px 13px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+.pk-msg-bot{
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  align-self: flex-start;
+  border-radius: 2px 10px 10px 10px;
+}
+.pk-msg-user{
+  background: var(--brick);
+  color: #fff;
+  align-self: flex-end;
+  border-radius: 10px 2px 10px 10px;
+}
+.pk-msg-typing{
+  align-self: flex-start;
+  display: flex;
+  gap: 4px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 2px 10px 10px 10px;
+}
+.pk-msg-typing span{
+  width: 6px; height: 6px;
+  background: var(--ink-soft);
+  border-radius: 50%;
+  opacity: 0.4;
+  animation: pk-typing-bounce 1.1s infinite ease-in-out;
+}
+.pk-msg-typing span:nth-child(2){ animation-delay: 0.15s; }
+.pk-msg-typing span:nth-child(3){ animation-delay: 0.3s; }
+@keyframes pk-typing-bounce{
+  0%, 60%, 100%{ opacity: 0.35; transform: translateY(0); }
+  30%{ opacity: 1; transform: translateY(-2px); }
+}
+
+#pk-chat-whatsapp-cta{
+  margin: 0 16px 12px;
+  padding: 11px 14px;
+  background: #fff;
+  border: 1.5px solid var(--brick);
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.82rem;
+}
+#pk-chat-whatsapp-cta.show{ display: flex; }
+#pk-chat-whatsapp-cta a{
+  background: var(--brick);
+  color: #fff;
+  font-weight: 700;
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#pk-chat-whatsapp-cta a:hover{ background: var(--brick-dark); }
+
+#pk-chat-input-row{
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  background: #fff;
+}
+#pk-chat-input{
+  flex: 1;
+  border: 1px solid #C9BFAE;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  font-family: var(--body);
+  resize: none;
+}
+#pk-chat-input:focus{ outline: 2px solid var(--brick); outline-offset: 1px; }
+#pk-chat-send{
+  background: var(--brick);
+  color: #fff;
+  border: none;
+  padding: 0 16px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+#pk-chat-send:hover{ background: var(--brick-dark); }
+#pk-chat-send:disabled{ opacity: 0.5; cursor: not-allowed; }
+
+@media (max-width: 480px){
+  #pk-chat-window{
+    right: 12px;
+    left: 12px;
+    width: auto;
+    bottom: 88px;
+  }
+  #pk-chat-bubble{ right: 16px; bottom: 16px; }
+}

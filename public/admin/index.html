@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login — Property Kare</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">PROPERTY KARE</div>
+    <h1>Admin Dashboard</h1>
+    <p class="sub">Log in to manage listings and view inquiries.</p>
+
+    <div class="error-msg" id="errorMsg"></div>
+
+    <form id="loginForm">
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" required autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-solid btn-block" id="loginBtn">Log In</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const form = document.getElementById('loginForm');
+const errorMsg = document.getElementById('errorMsg');
+const loginBtn = document.getElementById('loginBtn');
+
+// If already logged in, skip straight to the dashboard
+if(localStorage.getItem('pk_admin_token')){
+  window.location.href = 'listings.html';
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  errorMsg.classList.remove('show');
+  loginBtn.disabled = true;
+  loginBtn.textContent = 'Logging in...';
+
+  try {
+    const res = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value,
+      }),
+    });
+    const data = await res.json();
+
+    if(!res.ok){
+      throw new Error(data.error || 'Login failed.');
+    }
+
+    localStorage.setItem('pk_admin_token', data.token);
+    window.location.href = 'listings.html';
+  } catch(err) {
+    errorMsg.textContent = err.message;
+    errorMsg.classList.add('show');
+    loginBtn.disabled = false;
+    loginBtn.textContent = 'Log In';
+  }
+});
+</script>
+
+</body>
+</html>
