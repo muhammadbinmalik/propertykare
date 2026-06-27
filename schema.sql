@@ -73,3 +73,4 @@ create policy "Public can read active listings"
 -- No public insert/update/delete policies are created on purpose.
 -- All writes go through the backend server using the Supabase
 -- service_role key, which bypasses RLS safely on the server side only.
+
